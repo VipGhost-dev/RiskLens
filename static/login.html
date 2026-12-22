@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <title>Аккаунт · RiskLens</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/styles.css?v=0.12.0">
+  <link rel="stylesheet" href="/static/account.css?v=0.12.0">
+  <script src="/static/login.js?v=0.12.0" defer></script>
+</head>
+<body class="login-page" data-mode="{{mode}}" data-setup="{{setup}}">
+  <main class="access">
+    <section class="intro">
+      <div class="brand"><img src="/static/mark.svg" alt="">RiskLens</div>
+      <img class="intro-graph" src="/static/branches.svg" alt="">
+      <div><h2>Оценка риска изменений</h2>
+        <p>Сравнивайте коммиты, проверяйте зависимости и следите за историей своих проектов.</p>
+      </div>
+    </section>
+    <section class="access-form" aria-labelledby="auth-title">
+      <div class="mode-switch" role="group" aria-label="Действие">
+        <button id="login-mode" type="button">Вход</button>
+        <button id="register-mode" type="button">Регистрация</button>
+      </div>
+      <h1 id="auth-title">Аккаунт RiskLens</h1>
+      <p id="auth-intro" class="muted">Проекты и отчёты хранятся на этом компьютере.</p>
+      <form id="auth-form" method="post" action="/api/auth/login">
+        <label class="field" for="login">Логин
+          <input id="login" name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="Ваш логин">
+        </label>
+        <label class="field" for="password">Пароль
+          <span class="secret-wrap">
+            <input type="password" id="password" name="password" required maxlength="128" autocomplete="current-password">
+            <button type="button" id="reveal" aria-label="Показать пароль" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 3l18 18"/></svg>
+            </button>
+          </span>
+        </label>
+        <label id="confirm-wrap" class="field" hidden>Повторите пароль
+          <input id="confirm" type="password" autocomplete="new-password" maxlength="128" placeholder="Введите пароль ещё раз">
+        </label>
+        <label id="setup-wrap" class="field" hidden>Код переноса проектов
+          <input id="setup-code" maxlength="80" autocomplete="off" spellcheck="false">
+          <span class="muted">Найдена прежняя база. Откройте рядом с ней файл <code id="setup-name"></code> (обычно в папке <code>risklens\data</code>) и вставьте код. Прежние проекты будут закреплены за этим аккаунтом.</span>
+        </label>
+        <p id="auth-error" role="alert" hidden></p>
+        <button class="primary" type="submit" id="auth-submit">Продолжить</button>
+      </form>
+      <noscript>Включите JavaScript в браузере для входа в RiskLens.</noscript>
+    </section>
+  </main>
+</body>
+</html>

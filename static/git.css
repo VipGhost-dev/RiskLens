@@ -1,0 +1,91 @@
+.new-layout{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)}
+#analysis-form{grid-template-columns:minmax(0,1fr);gap:17px}
+#analysis-form .actions{gap:15px}
+.ref-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border-block:1px solid var(--border);padding:16px 0}
+.pair-tools,.commit-byline,.choose-version,#git-title{display:flex;align-items:center;gap:10px}
+.pair-tools{justify-content:space-between;flex-wrap:wrap}
+.pair-tools .text-link{font-size:12px}
+#ref-reset{color:var(--muted);font-family:Consolas,monospace}
+#ref-reset:hover{color:var(--text)}
+.ref-pair input{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;letter-spacing:-.25px}
+.ref-hint{font-weight:400;font-size:12px;color:#b1bfce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref-hint:empty{display:none}
+#pair-status{margin:0}
+#git-title .icon{color:var(--mint)}
+#git-ref{text-overflow:ellipsis}
+#git-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.commit-search{position:relative}
+.commit-search .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);width:16px}
+#git-search{padding-left:38px;width:100%;background:var(--input)}
+#git-search::placeholder{color:var(--subtle)}
+#git-status{margin:14px 0 10px;font-size:12px;overflow-wrap:anywhere}
+#git-browser[aria-busy=true] #git-status{color:var(--mint)}
+#git-status.attention,#pair-status.attention{color:#ffcb8e}
+#commit-list{max-height:365px;overflow:auto;scrollbar-color:#40516b var(--input);scrollbar-width:thin}
+#commit-list:empty{display:none}
+.commit-item{padding:13px 10px 13px 0;border-top:1px solid var(--border)}
+.commit-item strong{display:block;color:#e3ebf7;font-size:14px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+.commit-byline{margin:5px 0 9px;color:var(--muted);font-size:12px;flex-wrap:wrap;row-gap:3px}
+.commit-byline code{color:#9bbaff;font-size:12px}
+.commit-byline span{overflow-wrap:anywhere}
+.commit-byline time{margin-left:auto}
+.choose-version{flex-wrap:wrap;gap:7px}
+.choose-version button{padding:5px 12px;border:1px solid #35465d;border-radius:6px;color:#c2d0e4;font-size:12px;line-height:1.5}
+.choose-version button:hover{background:#1b2c40;border-color:#58708c;color:var(--text)}
+.choose-version [data-choose=base][aria-pressed=true]{background:#2a294b;border-color:#7972bf;color:#cfbefd}
+.choose-version [data-choose=head][aria-pressed=true]{background:#153b39;border-color:#267c6d;color:#6ceace}
+.choose-version [data-choose=pair]{background:none;color:var(--muted);border-color:transparent;margin-left:auto;padding-inline:5px}
+.choose-version [data-choose=pair]:hover{color:var(--mint)}
+#git-more{font-size:13px;width:100%;margin-top:9px;min-height:36px;padding:7px}
+#git-guide{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+#git-guide+.fine-print{margin-top:4px}
+#revision-details{margin-bottom:16px;padding:15px 20px}
+#revision-details summary{color:#c3d6e8;font-weight:600}
+#revision-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+#revision-cards>div{padding:14px;background:var(--input);border-radius:8px;overflow-wrap:anywhere}
+#revision-cards span{font-size:12px;color:#b9a6ff}
+#revision-cards>div+div span{color:var(--mint)}
+#revision-cards strong{display:block;margin:4px 0}
+#revision-cards p,#revision-cards code{font-size:12px;color:#b6c4d7}
+#revision-cards code{display:block;user-select:all;margin-top:7px}
+#csv-menu{position:relative;max-width:100%}
+#csv-menu summary{list-style:none}
+#csv-menu summary::-webkit-details-marker{display:none}
+#csv-menu[open] summary{border-color:var(--mint)}
+.csv-options{position:absolute;top:calc(100% + 6px);right:0;width:min(278px,calc(100vw - 32px));padding:6px;z-index:4;background:#182435;border-color:#364a64;box-shadow:0 12px 30px #04081284}
+.csv-options p{font-size:12px;color:var(--muted);padding:8px 10px}
+.csv-options button{display:block;text-align:left;width:100%;padding:10px 11px;font-size:14px}
+.csv-options button:hover{background:#23344b}
+.csv-options small{display:block;font-weight:400;color:#aabed7;margin-top:2px}
+@media(max-width:860px){
+  .new-layout{grid-template-columns:minmax(0,1fr)}
+  .choose-version button{padding-block:7px}
+  #revision-cards{grid-template-columns:minmax(0,1fr)}
+  #commit-list{max-height:448px}
+}
+@media(max-width:760px){
+  .heading:has(#csv-menu:not([hidden])) .actions{display:flex;flex-wrap:wrap;width:100%;max-width:100%}
+  .heading:has(#csv-menu:not([hidden])) #scope{width:100%}
+  #csv-menu{margin-left:auto}
+}
+@media(max-width:400px){
+  #csv-menu summary,#export-button{gap:5px;padding-inline:9px}
+  .choose-version{gap:6px}
+  .choose-version button{padding:6px 9px}
+  .choose-version [data-choose=pair]{padding-inline:1px}
+  .commit-byline time{margin-left:0}
+  .ref-pair input{font-size:14px}
+}
+
+.source-field{min-width:0}
+.source-hint{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px;color:#aabed2;font-size:12px}
+.source-hint span+span::before{content:"·";margin-right:8px;color:var(--mint)}
+#source-help{margin-top:5px}
+#git-source:empty{display:none}
+#git-notice{margin:10px 0}
+#git-browser[aria-busy=true] #git-load{opacity:.55;cursor:progress}
+#risk-notes{margin:12px 0}
+.risk-panel .risk-formula{line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.risk-details summary{cursor:pointer}
+.risk-details .muted{margin:6px 0 12px}
+.project-fields .field,#repository,#project-repository{min-width:0}

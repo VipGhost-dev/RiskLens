@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 284" fill="none">
+  <defs>
+    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#46627b" opacity=".55"/></pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="8" x2="430"><stop stop-color="#287d7b" stop-opacity="0"/><stop offset=".34" stop-color="#4cdfc1"/><stop offset=".84" stop-color="#4cdfc1"/><stop offset="1" stop-color="#287d7b" stop-opacity="0"/></linearGradient>
+    <mask id="f"><ellipse cx="227" cy="142" rx="229" ry="155" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="448" height="284" fill="url(#grid)" mask="url(#f)"/>
+  <g stroke-width="2.5">
+    <path d="M92 142c55 0 36-78 102-78h48c62 0 53 78 115 78" stroke="#9585ed"/>
+    <path d="M154 142c56 0 32 73 97 73h22c62 0 43-73 95-73" stroke="#477499" stroke-dasharray="5 6"/>
+    <path d="M8 142h422" stroke="url(#line)"/>
+    <g fill="#131e2f" stroke="#52dbbc"><circle cx="80" cy="142" r="7"/><circle cx="153" cy="142" r="7"/><circle cx="356" cy="142" r="7"/></g>
+    <g stroke="#b09bff" fill="#272443"><circle cx="181" cy="65" r="7"/><circle cx="247" cy="64" r="7"/></g>
+    <circle cx="261" cy="215" r="7" stroke="#6b94cc" fill="#16293a"/>
+  </g>
+  <g transform="translate(239 142)">
+    <circle r="63" stroke="#53e3c2" stroke-opacity=".15"/>
+    <circle r="50" stroke="#53e3c2" stroke-opacity=".35" stroke-dasharray="2 6"/>
+    <circle r="38" fill="#163835" stroke="#53e3c2" stroke-width="2"/>
+    <circle r="29" fill="#53e3c2"/>
+    <path d="m-9-5-7 6 7 6m18-12 7 6-7 6M4-13-4 13" stroke="#0f3030" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

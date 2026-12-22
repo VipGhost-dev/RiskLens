@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c121c">
+  <meta name="risklens-session" content="{{context}}">
+  <title>RiskLens — анализ риска изменений</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/styles.css?v=0.12.0">
+  <link rel="stylesheet" href="/static/git.css?v=0.12.0">
+  <script src="/static/graph-model.js?v=0.12.0" defer></script>
+  <script src="/static/app.js?v=0.12.0" defer></script>
+  <script src="/static/dashboard.js?v=0.12.0" defer></script>
+  <script src="/static/git-picker.js?v=0.12.0" defer></script>
+  <link rel="stylesheet" href="/static/account.css?v=0.12.0">
+  <script src="/static/account.js?v=0.12.0" defer></script>
+  <script src="/static/workspace.js?v=0.12.0" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4m0 8v4a1 1 0 0 1-1 1h-4M3 16v4a1 1 0 0 0 1 1h4M2 12h20M12 7v10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.1 7M12 7v5l3 2"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 8v4H5v3m7-3h7v3"/></symbol>
+    <symbol id="i-config" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 8v8m12-8c0 7-12 2-12 8"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 20V4m-5 5 5-5 5 5m3-5v16m-5-5 5 5 5-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M3 10a9 9 0 0 1 17-2m1 6a9 9 0 0 1-17 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4m0 3v.2"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.2M7 16.5h.2"/></symbol>
+  </svg>
+  <div class="mobile-head">
+    <button id="nav-toggle" class="icon-button" aria-expanded="false" aria-controls="sidebar" aria-label="Меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="#home"><img src="/static/mark.svg" alt="">RiskLens</a>
+  </div>
+  <div id="shade" hidden></div>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#home"><img src="/static/mark.svg" alt="">RiskLens</a>
+    <nav aria-label="Основное меню">
+      <div class="side-label">Рабочая область</div>
+      <a data-nav="home" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Главная</a>
+      <a data-nav="projects" href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Проекты<span id="project-count"></span></a>
+      <a data-nav="new" href="#new"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Новый анализ</a>
+      <a data-nav="history" href="#history"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>История</a>
+      <div class="side-label">Результаты анализа</div>
+      <a data-nav="summary" href="#report"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>Детальный отчёт</a>
+      <a data-nav="code" href="#report"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Исходный код</a>
+      <a data-nav="deps" href="#report"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg>Зависимости</a>
+      <a data-nav="config" href="#report"><svg class="icon" aria-hidden="true"><use href="#i-config"/></svg>Конфигурации</a>
+    </nav>
+    <div class="side-bottom">
+      <button type="button" id="profile" title="Настройки аккаунта" aria-label="Настройки аккаунта {{login}}">
+        <span class="avatar" aria-hidden="true"></span><span class="account-name">{{login}}<small>Мой аккаунт</small></span>
+      </button>
+      <button type="button" id="logout" class="icon-button" title="Выйти" aria-label="Выйти">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>
+      </button>
+    </div>
+  </aside>
+  <dialog class="account-modal" id="account-dialog" aria-labelledby="account-title">
+    <div class="section-heading"><h2 id="account-title">Мой аккаунт</h2><button type="button" id="close-account" aria-label="Закрыть" class="icon-button">✕</button></div>
+    <p class="muted">Вы вошли как <strong>{{login}}</strong>. Проекты и отчёты хранятся на этом компьютере.</p>
+    <form id="change-form">
+      <h3>Смена пароля</h3>
+      <input type="hidden" autocomplete="username" value="{{login}}">
+      <label class="field">Текущий пароль<input id="old-pass" autocomplete="current-password" type="password" required maxlength="128"></label>
+      <label class="field">Новый пароль<input id="new-pass" autocomplete="new-password" type="password" required minlength="10" maxlength="128" placeholder="От 10 символов"></label>
+      <label class="field">Повторите новый пароль<input id="repeat-pass" autocomplete="new-password" type="password" required maxlength="128"></label>
+      <p class="muted">После смены пароля другие сеансы завершатся.</p>
+      <p id="account-message" role="status" hidden></p>
+      <button class="primary" id="save-password">Сменить пароль</button>
+    </form>
+    <div class="account-foot"><small>RiskLens 0.12.0</small><button type="button" id="profile-exit" class="text-link">Выйти из аккаунта</button></div>
+  </dialog>
+  <main>
+    <div class="page">
+      <header class="heading">
+        <h1 id="page-title" tabindex="-1">Обзор рисков</h1>
+        <div class="actions">
+          <select id="scope" aria-label="Проект" hidden></select>
+          <a class="button primary" id="new-link" href="#new"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg>Новый анализ</a>
+          <button type="button" class="primary" id="project-new" hidden><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg>Добавить проект</button>
+          <button type="button" class="outline-button" id="export-button" hidden><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Экспорт JSON</button>
+          <details id="csv-menu" hidden>
+            <summary class="button outline-button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Экспорт CSV</summary>
+            <div class="panel csv-options">
+              <p id="csv-scope"></p>
+              <button type="button" data-csv="excel">Excel на русском<small>Точка с запятой · 0,25 · UTF-8 BOM</small></button>
+              <button type="button" data-csv="standard">Python и другие программы<small>Запятая · 0.25 · UTF-8</small></button>
+            </div>
+          </details>
+        </div>
+      </header>
+      <noscript>Для работы RiskLens включите JavaScript в браузере.</noscript>
+      <div id="workspace-error" class="notice error hidden" role="alert"></div>
+      <div id="progress" role="status" hidden></div>
+      <div id="home" data-page hidden>
+        <section id="welcome" class="panel welcome" hidden>
+          <div class="welcome-copy">
+            <div class="kicker"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg>GitHub · GitVerse · Локальная папка</div>
+            <h2>Сравните два коммита</h2>
+            <p>Вставьте ссылку на репозиторий или укажите папку на компьютере. Посмотрите, какие функции и настройки изменились и какие модули зависят от них. Сохраните анализ, чтобы следить за динамикой риска.</p>
+            <div class="actions">
+              <a class="button primary" href="#projects?add=1"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Добавить проект</a>
+              <button type="button" id="start-demo" class="outline-button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Запустить демо</button>
+            </div>
+            <small>Демо сохранит до восьми сравнений учебного проекта в локальной истории.</small>
+          </div>
+          <img class="branches" src="/static/branches.svg" alt="">
+        </section>
+        <div id="intro" hidden>
+          <div><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><h3>Исходный код</h3><p>Функции и классы в Python, C#, JavaScript и Java.</p></div>
+          <div><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg><h3>Зависимости</h3><p>Граф зависимостей и прямое или косвенное влияние на другие модули.</p></div>
+          <div><svg class="icon" aria-hidden="true"><use href="#i-config"/></svg><h3>Конфигурации</h3><p>Типы параметров, ключи настроек и версии библиотек.</p></div>
+        </div>
+        <div id="summary-board" hidden>
+          <div class="kpis">
+            <a class="panel kpi" id="kpi-first" href="#projects"><span id="first-label">Проекты</span><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><strong id="first-value"></strong><small id="first-note">В локальной базе</small></a>
+            <a class="panel kpi" id="kpi-runs" href="#history"><span>Анализы</span><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg><strong id="run-count"></strong><small>За всё время</small></a>
+            <div class="panel kpi"><span>Средний индекс</span><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg><strong id="avg-score"></strong><small id="avg-note"></small></div>
+            <a class="panel kpi" id="kpi-high" href="#history"><span>Высокий риск</span><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><strong id="high-count"></strong><small>От 50 до 100 баллов</small></a>
+          </div>
+          <div class="plots">
+            <section class="panel plot">
+              <div class="section-heading">
+                <h2>Динамика риска</h2>
+                <select id="trend-limit" aria-label="Количество анализов на графике"><option value="12">Последние 12</option><option value="24">Последние 24</option><option value="50">Последние 50</option></select>
+              </div>
+              <div id="plot-project" class="muted"></div>
+              <div class="series-key"><span>Индекс риска</span></div>
+              <div class="plot-area">
+                <div class="y-axis" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                <div id="trend-scroll"><div id="trend"></div></div>
+              </div>
+              <p class="fine-print" id="trend-caption"></p>
+            </section>
+            <section class="panel distribution">
+              <h2>Уровни риска</h2>
+              <div class="donut"><svg viewBox="0 0 120 120" aria-hidden="true" id="ring"></svg><div><strong id="ring-total"></strong><span id="ring-label"></span></div></div>
+              <div id="levels"></div>
+            </section>
+          </div>
+          <p id="coverage" class="notice warning" hidden></p>
+          <section class="panel listings">
+            <div class="section-heading"><h2>Последние анализы</h2><a class="text-link" id="all-history" href="#history">Вся история <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            <div class="table-wrap">
+              <table class="runs" aria-label="Последние анализы"><thead><tr><th>Проект</th><th>Коммиты</th><th>Время анализа</th><th>Индекс</th><th>Уровень риска</th><th></th></tr></thead><tbody id="recent-table"></tbody></table>
+            </div>
+          </section>
+          <p class="fine-print">Шкала от 0 до 100 показывает сравнительный риск изменений. Вероятность дефекта по ней определить нельзя.</p>
+        </div>
+      </div>
+      <div id="projects" data-page hidden>
+        <section id="project-editor" class="panel padded" hidden>
+          <div class="section-heading"><h2 id="editor-title">Добавление проекта</h2><button class="text-link" id="project-demo" type="button"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg>Выбрать демо-проект</button></div>
+          <form id="project-form">
+            <div class="project-fields">
+              <label class="field">Название проекта<input id="project-name" required maxlength="120" placeholder="Мой проект"></label>
+              <label class="field">Ссылка на GitHub, GitVerse или папка Git<input id="project-repository" required maxlength="500" placeholder="https://github.com/owner/project" autocomplete="off" spellcheck="false"></label>
+            </div>
+            <div class="actions">
+              <button type="submit" class="primary" id="project-save">Добавить проект</button>
+              <a href="#projects" id="project-cancel" class="button outline-button">Отмена</a>
+              <button type="button" class="danger-button" id="project-delete" hidden><svg class="icon" aria-hidden="true"><use href="#i-bin"/></svg>Удалить проект</button>
+            </div>
+          </form>
+          <p id="project-status" class="muted" role="status"></p>
+        </section>
+        <div id="project-tools" class="section-heading">
+          <h2>Репозитории</h2>
+          <div class="actions"><button type="button" id="project-reload" class="text-link">Обновить</button><button type="button" id="projects-demo" class="outline-button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Запустить демо</button></div>
+        </div>
+        <div id="project-list"></div>
+      </div>
+      <div id="new" data-page hidden>
+        <div class="new-layout">
+          <section class="panel padded" id="source-analysis">
+            <h2>Сравнение коммитов</h2>
+            <form id="analysis-form">
+              <label class="field">Проект<select id="project-choice"></select></label>
+              <div class="source-field">
+                <label class="field">Ссылка на репозиторий или путь к папке<input id="repository" required maxlength="500" placeholder="https://github.com/owner/project" autocomplete="off" spellcheck="false" aria-describedby="source-hint"></label>
+                <div class="source-hint" id="source-hint"><span>GitHub</span><span>GitVerse</span><span>Локальная папка</span></div>
+                <p id="source-help" class="fine-print"></p>
+              </div>
+              <div class="ref-pair">
+                <div class="pair-tools">
+                  <button type="button" id="ref-reset" class="text-link">HEAD~1 → HEAD</button>
+                  <button type="button" id="ref-swap" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>Поменять местами</button>
+                </div>
+                <label class="field">Начальная версия
+                  <input id="base-ref" maxlength="120" value="HEAD~1" required autocomplete="off" spellcheck="false">
+                  <span class="ref-hint" id="base-hint" aria-live="polite"></span>
+                </label>
+                <label class="field">Конечная версия
+                  <input id="head-ref" maxlength="120" value="HEAD" required autocomplete="off" spellcheck="false">
+                  <span class="ref-hint" id="head-hint" aria-live="polite"></span>
+                </label>
+                <p id="pair-status" class="fine-print" role="status">Введите хеши, ветки или теги вручную либо выберите версии в списке коммитов.</p>
+              </div>
+              <p id="save-mode" class="muted"></p>
+              <div class="actions"><button id="analyze-button" class="primary" type="submit">Запустить анализ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="text-link" href="#projects?add=1">Добавить проект</a></div>
+            </form>
+          </section>
+          <aside class="panel padded" id="git-browser" aria-labelledby="git-title">
+            <div class="section-heading">
+              <h2 id="git-title"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg>Коммиты Git</h2>
+              <button class="text-link" type="button" id="git-load"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Загрузить</span></button>
+            </div>
+            <div id="git-controls" hidden>
+              <label class="field">Ветка или тег<select id="git-ref"></select></label>
+              <div class="commit-search">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input type="search" id="git-search" aria-label="Поиск по загруженным коммитам" placeholder="Хеш, автор или сообщение" autocomplete="off">
+              </div>
+            </div>
+            <p id="git-status" class="muted" role="status" aria-live="polite">Вставьте ссылку или укажите папку и нажмите «Загрузить».</p>
+            <p id="git-notice" class="notice warning" role="status" hidden></p>
+            <div id="commit-list"></div>
+            <button type="button" class="outline-button" id="git-more" hidden>Загрузить ещё</button>
+            <p class="fine-print" id="git-guide">«Начало» и «Конец» фиксируют выбранные коммиты. Чтобы посмотреть изменения одного коммита, нажмите «С родителем».</p>
+            <p id="git-source" class="fine-print"></p>
+            <div class="language-guide">
+              <p>Языки определяются автоматически по файлам проекта.</p>
+              <div class="language-tags"><span>Python</span><span>C#</span><span>JavaScript</span><span>Java</span></div>
+              <button class="text-link" id="language-demo" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Пример на 4 языках</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <section id="history" data-page hidden>
+        <div class="section-heading filters">
+          <select id="history-filter" aria-label="Фильтр по риску">
+            <option value="all">Все уровни риска</option><option value="low">Низкий риск</option><option value="medium">Средний риск</option><option value="high">Высокий риск</option><option value="critical">Критический риск</option><option value="elevated">От 50 до 100 баллов</option><option value="partial">Неполный анализ</option><option value="unassessed">Без оценки</option>
+          </select>
+          <span id="history-message" class="muted" aria-live="polite"></span>
+        </div>
+        <div class="panel listings">
+          <div class="table-wrap">
+            <table class="runs" aria-label="История анализов"><thead><tr><th>Проект</th><th>Коммиты</th><th>Время анализа</th><th>Индекс</th><th>Уровень риска</th><th>Действия</th></tr></thead><tbody id="history-table"></tbody></table>
+          </div>
+          <div class="pagination"><button class="outline-button" type="button" id="history-prev" disabled>Назад</button><button class="outline-button" type="button" id="history-next" disabled>Далее</button></div>
+        </div>
+        <p class="fine-print">Время указано для вашего часового пояса. Сохранённые отчёты доступны даже после переноса репозитория.</p>
+      </section>
+      <div id="report" data-page hidden>
+        <section id="empty-state" class="panel padded" hidden><h2>Выберите анализ</h2><p class="muted" id="empty-message"></p><a class="text-link" href="#history">Открыть историю <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
+        <div id="results" class="hidden">
+          <div class="report-meta"><span id="commit-range" class="commit-range"></span><span id="report-provenance"></span><div class="language-tags" id="language-tags" aria-label="Языки изменённых файлов"></div></div>
+          <details id="keep-project" hidden>
+            <summary class="text-link">Сохранить в проекты</summary>
+            <form id="keep-form">
+              <label class="field">Название проекта<input id="keep-name" required maxlength="120" autocomplete="off"></label>
+              <button type="submit" class="primary">Сохранить отчёт</button>
+            </form>
+            <p class="fine-print">RiskLens повторит расчёт для тех же коммитов. Если проект уже есть, отчёт добавится в его историю без переименования.</p>
+          </details>
+          <div class="report-tabs">
+            <a data-tab="summary" href="#report">Сводка</a>
+            <a data-tab="code" href="#report">Исходный код</a>
+            <a data-tab="deps" href="#report">Зависимости</a>
+            <a data-tab="config" href="#report">Конфигурации</a>
+          </div>
+          <div id="warnings" class="notice warning hidden"></div>
+          <div data-section="summary" hidden>
+            <details id="revision-details" class="panel" hidden>
+              <summary>Сведения о коммитах</summary>
+              <div id="revision-cards"></div>
+            </details>
+            <div id="risk-notes" class="notice warning hidden"></div>
+            <div class="overview">
+              <section class="panel risk-card"><div class="card-label">ИНДЕКС РИСКА</div><div class="risk-number"><strong id="risk-number">0</strong><span>/ 100</span></div><div id="risk-level" class="risk-level">—</div><div class="bar-track"><div id="risk-bar" class="bar-fill"></div></div><div class="risk-detail" id="risk-status" role="status"></div></section>
+              <section class="panel factors-card"><div class="card-label">ФАКТОРЫ РИСКА</div><div class="factor"><div class="factor-label"><span>Изменения кода</span><strong id="factor-code">0</strong></div><div class="factor-track"><div id="factor-code-bar"></div></div></div><div class="factor"><div class="factor-label"><span>Зависимости модулей</span><strong id="factor-deps">0</strong></div><div class="factor-track"><div id="factor-deps-bar"></div></div></div><div class="factor"><div class="factor-label"><span>Конфигурации</span><strong id="factor-config">0</strong></div><div class="factor-track"><div id="factor-config-bar"></div></div></div></section>
+            </div>
+            <section class="panel calculation-panel risk-panel" aria-labelledby="calculation-title">
+              <div class="section-heading"><h3 id="calculation-title">Как рассчитан индекс</h3></div>
+              <p class="calculation-intro">Вес изменений кода составляет 40%, зависимостей — 35%, конфигураций — 25%. Итоговый индекс учитывает взвешенную сумму и наибольший фактор в равных долях.</p>
+              <div id="formula-expression" class="formula-expression risk-formula" aria-live="polite"></div>
+              <details class="risk-details">
+                <summary>Показать расчёт факторов и правила</summary>
+                <p class="muted">У каждого показателя есть предел и максимальный вклад. Для каждого фактора берётся большее из двух значений — сумма баллов или установленный правилами минимум.</p>
+                <div class="table-wrap"><table><thead><tr><th>Фактор</th><th>Сумма баллов</th><th>Минимум</th><th>Итог</th></tr></thead><tbody id="risk-factors"></tbody></table></div>
+                <h4>Сработавшие правила</h4><ul id="risk-rules" class="reason-list"></ul>
+                <h4>Исходные показатели</h4>
+                <div class="table-wrap"><table><thead><tr><th>Фактор и показатель</th><th>Значение</th><th>Предел</th><th>Норма</th><th>Баллы</th></tr></thead><tbody id="risk-metrics"></tbody></table></div>
+              </details>
+              <p class="fine-print">Индекс показывает сравнительный риск изменений. Вероятность дефекта по нему определить нельзя.</p>
+            </section>
+            <div class="stat-grid"><div class="panel stat"><span>ИЗМЕНЕНО ФАЙЛОВ</span><strong id="stat-files">0</strong></div><div class="panel stat"><span>СТРОК КОДА</span><strong id="stat-lines">0</strong></div><div class="panel stat"><span>ЭЛЕМЕНТОВ КОДА</span><strong id="stat-symbols">0</strong></div><div class="panel stat"><span>ЗАТРОНУТО МОДУЛЕЙ</span><strong id="stat-impacted">0</strong></div></div>
+            <div class="detail-grid">
+              <section class="panel"><div class="section-heading"><h3>Что изменилось</h3><span>ОБЪЯСНЕНИЕ</span></div><ul id="reasons" class="reason-list"></ul></section>
+              <section class="panel"><div class="section-heading"><h3>Область влияния</h3><span>ЗАВИСИМОСТИ</span></div><div id="affected" class="chip-list"></div></section>
+            </div>
+          </div>
+          <div data-section="code" hidden>
+            <section class="panel table-panel" id="language-panel" hidden>
+              <div class="section-heading"><h3>Языки проекта</h3><span>ФАЙЛЫ</span></div>
+              <div class="table-wrap"><table><thead><tr><th>Язык</th><th>До</th><th>После</th><th>Изменено</th><th>С изменениями кода</th><th>Пропущено</th></tr></thead><tbody id="language-rows"></tbody></table></div>
+              <p class="fine-print">В столбцах «До» и «После» указано число прочитанных файлов. Пропущенные при разборе изменения учитываются как потенциально значимые.</p>
+            </section>
+            <section class="panel table-panel"><div class="section-heading"><h3>Изменённые файлы</h3><span>GIT DIFF</span></div><div class="table-wrap"><table><thead><tr><th>Файл</th><th>Тип</th><th>Добавлено</th><th>Удалено</th></tr></thead><tbody id="files-table"></tbody></table></div></section>
+            <section class="panel table-panel metrics-panel" aria-labelledby="code-metrics-title">
+              <div class="section-heading"><h3 id="code-metrics-title">Расширенный анализ исходного кода</h3><span>МЕТРИКИ AST</span></div>
+              <p class="muted">Публичные элементы определяются по именам в Python, экспорту в JavaScript и модификаторам доступа в C# и Java.</p>
+              <div id="metrics-summary" class="metrics-summary"></div>
+              <p id="metrics-coverage" class="muted" aria-live="polite"></p>
+              <div id="metrics-issues" class="notice warning hidden"></div>
+              <div class="metrics-toolbar"><label class="field">Фильтр элементов <select id="metrics-filter"><option value="all">Все изменения</option><option value="interface">Изменения публичных интерфейсов</option><option value="complexity">Изменения сложности</option><option value="removed">Удалённые элементы</option></select></label><span id="metrics-count" class="muted"></span></div>
+              <div class="table-wrap"><table><thead><tr><th>Файл / элемент</th><th>Действие</th><th>Особенности</th><th>Сложность до</th><th>После</th><th>Δ</th></tr></thead><tbody id="metrics-table"></tbody></table></div>
+              <p class="fine-print">Сложность вычисляется для тел функций и методов. Прочерк означает отсутствие значения. Изменение сигнатуры не обязательно нарушает совместимость. Полный набор метрик доступен в JSON.</p>
+            </section>
+              <section class="panel"><div class="section-heading"><h3>Изменения структуры</h3><span>AST</span></div><div id="symbols"></div></section>
+          </div>
+          <div data-section="deps" hidden>
+            <section class="panel graph-panel" aria-labelledby="graph-heading">
+              <div class="section-heading graph-heading"><div><h3 id="graph-heading">Граф зависимостей модулей</h3><p class="muted">Стрелка A → B означает, что модуль A использует модуль B. Изменённые модули выделены отдельно.</p></div><span>ОБЛАСТЬ ВЛИЯНИЯ</span></div>
+              <div class="graph-toolbar">
+                <div class="graph-legend" aria-label="Условные обозначения"><span><i class="legend-marker changed"></i>Изменённый</span><span><i class="legend-marker direct"></i>Прямое влияние</span><span><i class="legend-marker indirect"></i>Косвенное влияние</span><span><i class="legend-marker context"></i>Используемый</span></div>
+                <label class="graph-check"><input type="checkbox" id="show-imports" checked> Показать связи и используемые модули</label>
+              </div>
+              <div class="graph-stats" id="graph-stats"></div>
+              <div class="graph-stage" id="graph-stage"><div class="graph-empty">Граф появится после анализа изменений кода.</div></div>
+              <div class="graph-selected" id="graph-selected" aria-live="polite"></div>
+              <p class="graph-limit-note" id="graph-limit-note"></p>
+            </section>
+            <section class="panel table-panel metrics-panel" aria-labelledby="dependency-metrics-title">
+              <div class="section-heading"><h3 id="dependency-metrics-title">Расширенный анализ зависимостей</h3><span>МЕТРИКИ ГРАФА</span></div>
+              <p class="muted">Для расчёта риска граф зависимостей строится отдельно для каждого коммита. На схеме выше объединены связи двух версий.</p>
+              <div id="dependency-summary" class="metrics-summary"></div>
+              <p id="dependency-coverage" class="muted" aria-live="polite"></p>
+              <div id="dependency-issues" class="notice warning hidden"></div>
+              <div class="metrics-toolbar"><label class="field">Фильтр модулей <select id="dependency-filter"><option value="all">Все затронутые и изменённые</option><option value="changed">Изменённые</option><option value="direct">Прямое влияние</option><option value="indirect">Косвенное влияние</option></select></label><span id="dependency-count" class="muted"></span></div>
+              <div class="table-wrap"><table><thead><tr><th>Модуль</th><th>Роль</th><th>Расстояние до / после</th><th>Входящие связи до / после</th><th>Исходящие связи до / после</th><th>Центральность до / после</th></tr></thead><tbody id="dependency-table"></tbody></table></div>
+              <p class="fine-print">Расстояние — минимальное число обратных переходов по связям от изменённого модуля. Центральность — доля остальных модулей, которые его используют. «—» означает отсутствие модуля или пути.</p>
+              <h4>Циклические группы модулей</h4>
+              <div class="table-wrap"><table><thead><tr><th>Модули в группе</th><th>Состояние состава</th><th>Есть изменённый модуль</th></tr></thead><tbody id="dependency-cycles"></tbody></table></div>
+              <p class="fine-print">Группа — компонента сильной связности; это не количество отдельных циклов. При неполном разборе сравнение может быть неточным.</p>
+              <h4>Изменения зависимостей</h4>
+              <div class="table-wrap"><table><thead><tr><th>Модуль</th><th>Зависимость</th><th>Действие</th></tr></thead><tbody id="dependency-edges"></tbody></table></div>
+              <p id="dependency-edge-count" class="fine-print"></p>
+            </section>
+          </div>
+          <div data-section="config" hidden>
+            <section class="panel table-panel metrics-panel" aria-labelledby="config-metrics-title">
+              <div class="section-heading"><h3 id="config-metrics-title">Расширенный анализ конфигураций</h3><span>СТРУКТУРНЫЕ МЕТРИКИ</span></div>
+              <p class="muted">Значения настроек скрыты. Для пакетов показаны распознанные ограничения версий.</p>
+              <div id="config-metrics-summary" class="metrics-summary"></div>
+              <p id="config-metrics-coverage" class="muted" aria-live="polite"></p>
+              <div id="config-metrics-issues" class="notice warning hidden"></div>
+              <div class="metrics-toolbar"><label class="field">Фильтр изменений <select id="config-metrics-filter"><option value="all">Все изменения</option><option value="high">Повышенная значимость</option><option value="type_changed">Изменение типа</option><option value="dependency">Зависимости библиотек</option><option value="sensitive">Чувствительные параметры</option></select></label><span id="config-metrics-count" class="muted"></span></div>
+              <div class="table-wrap"><table><thead><tr><th>Файл / параметр</th><th>Действие</th><th>Тип до / после</th><th>Значимость</th><th>Версия до / после</th></tr></thead><tbody id="config-metrics-table"></tbody></table></div>
+              <p class="fine-print">Метки значимости основаны на эвристике имён; отсутствие метки не гарантирует безопасность. Полный список изменений доступен в JSON.</p>
+            </section>
+              <section class="panel"><div class="section-heading"><h3>Конфигурации</h3><span>НАСТРОЙКИ</span></div><div id="configs"></div></section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
